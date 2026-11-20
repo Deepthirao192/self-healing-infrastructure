@@ -1,0 +1,15 @@
+---
+- name: Check Task Manager container
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  tasks:
+    - name: Check if Task Manager is running
+      command: "docker inspect -f '{{ '{{' }}.State.Running{{ '}}' }}' task-manager-app"
+      register: container_status
+      changed_when: false
+
+    - name: Display container status
+      debug:
+        msg: "Task Manager running status: {{ container_status.stdout }}"

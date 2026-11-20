@@ -1,0 +1,15 @@
+---
+- name: Recover Task Manager container
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  tasks:
+    - name: Check container status
+      command: docker inspect -f '{{ '{{' }}.State.Running{{ '}}' }}' task-manager-app
+      register: container_status
+      changed_when: false
+
+    - name: Start container if stopped
+      command: docker start task-manager-app
+      when: container_status.stdout != "true"
